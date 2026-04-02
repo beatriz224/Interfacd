@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Lista de Techs</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            background-color: #c4dafc;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: rgb(168, 184, 228);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(191, 201, 247, 0.1);
+
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            border: 1px solid #b3a3fd;
+
+            flex-direction: column;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            width: 85%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            border: 1px solid #b3a3fd;
+
+
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Minhas Tecnologias</h2>
+        <input type="text" id="novoItem" placeholder="Ex: React, Java...">
+        <button onclick="adicionarItem()">Adicionar à Lista</button>
+        <ul id="listaNaTela"></ul>
+    </div>
+
+    <script>
+        // 1. Array inicial (nossa lista)
+        let minhasTecnologias = ["JavaScript", "HTML", "CSS"];
+
+        function carregarInterface() {
+            let listaHtml = document.getElementById("listaNaTela");
+
+            listaHtml.innerHTML = ""; 
+
+            for (let i = 0; i < minhasTecnologias.length; i++) {
+                
+
+                const novaTecnologia = document.createElement('li');
+                listaHtml.appendChild(novaTecnologia);
+
+                novaTecnologia.innerHTML = minhasTecnologias[i];
+            }
+        }
+
+        function adicionarItem() {
+            let valor = document.getElementById("novoItem").value;
+
+            minhasTecnologias.push(valor);
+
+            document.getElementById("novoItem").value = "";
+
+            carregarInterface();
+        }
+
+        carregarInterface();
+    </script>
+</body>
+
+</html>
